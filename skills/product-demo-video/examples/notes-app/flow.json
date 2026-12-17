@@ -1,0 +1,15 @@
+{
+  "url": "http://localhost:4173/",
+  "title": "Save a note in three steps",
+  "subtitle": "Plain Notes",
+  "format": "16:9",
+  "hide": [".email"],
+  "steps": [
+    { "do": "click", "selector": "#new", "say": "Start with New note" },
+    { "do": "type", "selector": "#title", "value": "Book the room for Thursday", "say": "Write what you want to remember" },
+    { "do": "click", "selector": "#save", "say": "Press Save" },
+    { "do": "show", "selector": ".note", "say": "It goes to the top of your list" }
+  ],
+  "end": "Plain Notes",
+  "brand": { "background": "#EEF1EC", "accent": "#1D4F3F" }
+}

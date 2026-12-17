@@ -1,0 +1,12 @@
+{
+  "name": "product-demo-video",
+  "version": "0.1.0",
+  "description": "Make a product demo video of a web app from a real run through it.",
+  "author": {
+    "name": "PalmerFly",
+    "url": "https://github.com/PalmerFly"
+  },
+  "homepage": "https://github.com/PalmerFly/hyperframes-product-demo-video-skill",
+  "repository": "https://github.com/PalmerFly/hyperframes-product-demo-video-skill",
+  "license": "MIT"
+}
