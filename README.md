@@ -16,6 +16,12 @@ This is the [example app](skills/product-demo-video/examples/notes-app) in this 
    npx skills add PalmerFly/hyperframes-product-demo-video-skill
    ```
 
+   Or from npm, in your project's folder:
+
+   ```bash
+   npx hyperframes-product-demo-video
+   ```
+
    Or inside Claude Code:
 
    ```
