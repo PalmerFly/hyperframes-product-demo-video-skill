@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Automated product demo videos that you remake after every release</title>
+<meta name="description" content="Write your web app's demo once as a few steps, and an AI agent records it in a real browser and renders an MP4 with zooms, a cursor and captions. Run it again when the interface changes. Free, MIT-licensed.">
+<link rel="canonical" href="https://palmerfly.github.io/hyperframes-product-demo-video-skill/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Automated product demo videos that you remake after every release">
+<meta property="og:description" content="Write the demo once as a few steps. An AI agent records it in a real browser and renders an MP4 with zooms, a cursor and captions. Free, MIT-licensed.">
+<meta property="og:url" content="https://palmerfly.github.io/hyperframes-product-demo-video-skill/">
+<meta property="og:image" content="https://palmerfly.github.io/hyperframes-product-demo-video-skill/demo.gif">
+<style>
+:root{--bg:#fff;--fg:#1a1a1a;--muted:#5c5c5c;--line:#e4e4e4;--soft:#f6f6f4;--accent:#3b5bdb}
+@media (prefers-color-scheme:dark){:root{--bg:#141414;--fg:#ececec;--muted:#a8a8a8;--line:#2c2c2c;--soft:#1d1d1d;--accent:#7c95ff}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:760px;margin:0 auto;padding:48px 20px 80px}
+h1{font-size:2.1rem;line-height:1.2;margin:0 0 16px}
+h2{font-size:1.4rem;margin:56px 0 12px}
+h3{font-size:1.05rem;margin:24px 0 4px}
+.lead{font-size:1.12rem}
+a{color:var(--accent)}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin:24px 0}
+.btn{display:inline-block;padding:10px 18px;border-radius:8px;border:1px solid var(--line);text-decoration:none;color:var(--fg);font-weight:600}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+img{max-width:100%;height:auto;border-radius:10px;border:1px solid var(--line)}
+figure{margin:24px 0}
+figcaption{font-size:.9rem;color:var(--muted);margin-top:6px}
+pre{background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:14px;overflow-x:auto;font-size:.88rem;line-height:1.5}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+table{width:100%;border-collapse:collapse;font-size:.95rem;margin:12px 0}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600}
+ol li,ul li{margin-bottom:6px}
+footer{margin-top:64px;padding-top:20px;border-top:1px solid var(--line);font-size:.9rem;color:var(--muted)}
+</style>
+</head>
+<body>
+<main>
+
+<h1>Automated product demo videos that you remake after every release</h1>
+<p class="lead">Demo videos go out of date every time your interface changes. This free, MIT-licensed tool keeps the demo as a short list of steps instead of a recording: an AI agent opens your web app in a real browser, follows the steps, and renders an MP4 with zooms on each click, a moving cursor and captions. When the app changes, you run the same steps again and get a new video, with no re-recording and no editing.</p>
+
+<div class="btns">
+  <a class="btn primary" href="https://github.com/PalmerFly/hyperframes-product-demo-video-skill">Get it on GitHub</a>
+  <a class="btn" href="#steps-file">See a demo file</a>
+</div>
+
+<figure>
+  <img src="demo.gif" width="760" height="428" alt="Automated demo of a notes app: the cursor clicks New note, writes a note and saves it, with a zoom and a caption for each step">
+  <figcaption>The example notes app in the repository, recorded and edited without touching a video editor.</figcaption>
+</figure>
+
+<h2 id="steps-file">The demo is a file, not a recording</h2>
+<p>Each demo lives in one <code>flow.json</code>: the address, 3 to 6 steps, and the caption people read at each one. This is the whole definition of a three-step invoice demo:</p>
+<pre><code>{
+  "url": "http://localhost:3000/",
+  "title": "Create an invoice in three steps",
+  "steps": [
+    { "do": "click", "text": "New invoice", "say": "Start with New invoice" },
+    { "do": "type", "selector": "#client", "value": "Example Ltd", "say": "Add your client" },
+    { "do": "click", "text": "Send", "say": "Send it" }
+  ]
+}</code></pre>
+<p>Because it is plain text, it can sit in your repository next to the code, be reviewed in a pull request, and be run again whenever the screens it shows change.</p>
+
+<h2>What happens when you run it</h2>
+<ol>
+  <li><strong>Record.</strong> Playwright runs the steps in Chromium and takes a sharp screenshot at each one. Anything listed in <code>hide</code>, such as emails or account numbers, is blurred before the screenshot is taken.</li>
+  <li><strong>Edit.</strong> The tool builds a HyperFrames project with a browser frame, the cursor moving to each click, zooms, captions, and opening and closing cards in your brand colors.</li>
+  <li><strong>Check and render.</strong> HyperFrames checks the layout and renders the MP4 on your computer, in 16:9, 9:16 or 1:1.</li>
+</ol>
+<p>The agent (Claude Code) writes the first version of the steps from your description, shows them to you before anything runs, and looks at the screenshots for loading screens or private data before rendering.</p>
+
+<h2>Where automated demos pay off</h2>
+<table>
+  <tr><th>Video</th><th>Why automating it helps</th></tr>
+  <tr><td>Landing page demo</td><td>The main task in about 20 seconds, always showing the current interface</td></tr>
+  <tr><td>Feature announcement</td><td>One feature per video, in 16:9 for YouTube or 1:1 for a social feed</td></tr>
+  <tr><td>Help center and onboarding</td><td>One video per task; when a screen changes, only the affected flows are run again</td></tr>
+  <tr><td>Shorts, Reels or TikTok</td><td>The same steps rendered in 9:16, without recording a second time</td></tr>
+</table>
+
+<h2>Recording your screen vs keeping steps</h2>
+<p>Screen recorders such as Screen Studio, OpenScreen or Recordly capture what you do live and add zooms afterwards. That suits one-off videos, your voice or webcam, and native apps. Keeping the demo as steps suits web apps that change often, because the video can be rebuilt from the same file. Interactive demo tools such as Supademo or Arcade make click-through demos, which this tool doesn't. A full comparison with prices checked on 17 December 2026 is in the <a href="https://github.com/PalmerFly/hyperframes-product-demo-video-skill/blob/main/docs/screen-studio-alternatives.md">Screen Studio alternatives guide</a>.</p>
+
+<h2>Get started</h2>
+<p>With Node 22+ and <code>ffmpeg</code> installed, add the skill to your project and ask Claude Code for a demo:</p>
+<pre><code>npx skills add PalmerFly/hyperframes-product-demo-video-skill</code></pre>
+<pre><code>Make a product demo video of http://localhost:3000 that shows how to create an invoice</code></pre>
+<p>Claude sets up the browser the first time. Other ways to install it are in the <a href="https://github.com/PalmerFly/hyperframes-product-demo-video-skill#quickstart">README</a>.</p>
+
+<h2>Questions</h2>
+<h3>Can I automate product demo videos for free?</h3>
+<p>Yes. The tool is MIT-licensed, and HyperFrames, Playwright and ffmpeg are open source. The only thing you need is a Claude Code plan for the agent.</p>
+<h3>How do I update a demo video when the UI changes?</h3>
+<p>Run the same <code>flow.json</code> again. If a button was renamed or moved, change that step's text or selector first; the captions and the rest of the video are rebuilt automatically.</p>
+<h3>Can it record an app behind a login?</h3>
+<p>Not by itself: it never types passwords. Point it at a local build, a demo link or a page that opens without signing in, and use a test account with sample data.</p>
+<h3>Does my app's data leave my computer?</h3>
+<p>Recording and rendering happen on your computer. Claude does read the pages and screenshots to plan and check the video, so use sample data.</p>
+<h3>Does it work with agents other than Claude Code?</h3>
+<p>It follows the Agent Skills format and its scripts run from any terminal, but it has only been tested with Claude Code.</p>
+
+<h2>Limits</h2>
+<p>It only opens web pages, not native apps. Videos are silent, with captions; you can add sound in the HyperFrames project it leaves behind. They are built from screenshots, so they can't show an animation or a video playing inside your app. It has been tested on macOS.</p>
+
+<h2>Guides</h2>
+<ul>
+  <li><a href="https://github.com/PalmerFly/hyperframes-product-demo-video-skill/blob/main/docs/how-to-make-a-product-demo-video.md">How to make a product demo video</a></li>
+  <li><a href="https://github.com/PalmerFly/hyperframes-product-demo-video-skill/blob/main/docs/record-a-product-demo-with-playwright.md">How to record a product demo with Playwright</a></li>
+  <li><a href="https://github.com/PalmerFly/hyperframes-product-demo-video-skill/blob/main/docs/hide-private-data-in-a-demo-video.md">How to hide private data in a demo video</a></li>
+</ul>
+
+<footer>
+  <a href="https://github.com/PalmerFly/hyperframes-product-demo-video-skill">Product demo video skill on GitHub</a> · MIT license · HyperFrames is Apache 2.0, by HeyGen · Not affiliated with HeyGen or Anthropic.
+</footer>
+
+</main>
+</body>
+</html>
